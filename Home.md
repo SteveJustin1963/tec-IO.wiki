@@ -1,5 +1,6 @@
   
-The primary difference between the 74LS273 and 74LS373 integrated circuits (ICs) lies in their functionality and internal architecture:
+## difference between 74LS273 and 74LS373 
+integrated circuits (ICs) lies in their functionality and internal architecture:
 
 **74LS273:**
 
