@@ -83,3 +83,40 @@ If you have your MINT interpreter hooked to the serial, you can even make small 
 <hr>
 <p>Would you like me to show a <strong>matching MINT routine</strong> for the TEC-1 side — a simple serial send/receive loop that talks to the Uno REPL (so you can copy-paste it into your current MINT environment)?</p></body></html>
 
+ 
+
+
+<html><head></head><body><p>Here’s a <strong>complete, self-contained manual</strong> for your hybrid setup — the <strong>TEC-1 (MINT Z80)</strong> controlling an <strong>Arduino Uno</strong> through a serial REPL at 4800 baud.<br>
+Everything you need — concept, wiring, firmware, MINT side code, expansion ideas, and test procedure — is included.</p>
+<hr>
+<h1>📘 TEC-UNO REPL Integration Manual</h1>
+<h3>Serial-Controlled GPIO/ADC/PWM Bridge for Z80 TEC-1 using Arduino Uno (4800 8 N 1)</h3>
+<hr>
+<h2>1️⃣ Overview</h2>
+<p>This system links your <strong>TEC-1 SBC</strong> (running <strong>MINT/Forth</strong>) to an <strong>Arduino Uno</strong>.<br>
+The Uno acts as a <strong>smart I/O expander</strong>: it exposes its GPIO, PWM, and ADC pins through a simple ASCII command interface.<br>
+The TEC-1 sends human-readable strings such as <code>D13 1</code> or <code>A0</code>, and receives text responses.</p>
+<hr>
+<h2>2️⃣ Hardware Architecture</h2>
+<pre><code>+------------------+       Serial 4800 8 N 1        +------------------+
+|   TEC-1 (Z80)    | &lt;----------------------------&gt; |   Arduino Uno    |
+|  running MINT     |                               |  running REPL     |
++------------------+                                +------------------+
+        |                                                        |
+        |                                                        |
+   Keyboard / Display                              GPIO, ADC, PWM outputs
+</code></pre>
+<hr>
+<h2>3️⃣ Wiring</h2>
+
+TEC-1 Signal | Arduino Pin | Description
+-- | -- | --
+TX (output) | D2 (RX) | TEC-1 → Uno SoftwareSerial input
+RX (input) | D3 (TX) | TEC-1 ← Uno SoftwareSerial output
+GND | GND | Common ground (mandatory)
++5 V (optional) | 5 V | If both boards share power supply
+
+
+<hr>
+<p>Would you like me to format this manual as a <strong>print-ready PDF</strong> (with title page, wiring diagram, and command table)?</p></body></html>
+
